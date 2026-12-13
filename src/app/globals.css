@@ -34,6 +34,11 @@ body {
 html[dir='rtl'] body {
   font-family: var(--font-ar), var(--font-body), system-ui, sans-serif;
 }
+/* Arabic is a joined script: tight or wide tracking breaks the joins and shifts the
+   dots, so headings and eyebrows keep normal spacing in RTL. */
+html[dir='rtl'] :where(h1, h2, h3, .h-display, .eyebrow) {
+  letter-spacing: normal;
+}
 ::selection {
   background: #0a75bb;
   color: #fff;
