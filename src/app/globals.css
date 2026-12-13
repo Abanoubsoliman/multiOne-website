@@ -34,9 +34,14 @@ body {
 html[dir='rtl'] body {
   font-family: var(--font-ar), var(--font-body), system-ui, sans-serif;
 }
-/* Arabic is a joined script: tight or wide tracking breaks the joins and shifts the
-   dots, so headings and eyebrows keep normal spacing in RTL. */
-html[dir='rtl'] :where(h1, h2, h3, .h-display, .eyebrow) {
+/* Arabic is a joined script: tight tracking breaks the joins and shifts the dots,
+   and the Latin display face has no Arabic glyphs, so its fallback rendered the
+   headings unshaped. In RTL, headings use the Arabic face and normal spacing. */
+html[dir='rtl'] :where(h1, h2, h3, .h-display) {
+  font-family: var(--font-ar), var(--font-display), system-ui, sans-serif;
+  letter-spacing: normal;
+}
+html[dir='rtl'] .eyebrow {
   letter-spacing: normal;
 }
 ::selection {
